@@ -1,0 +1,12 @@
+{
+  "name": "analytics-expense",
+  "version": "1.0.0",
+  "description": "Premium Analytics Expense Dashboard",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "serve": "^14.2.0"
+  }
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackWise | Premium Analytics Dashboard</title>
+    <meta name="description" content="A premium, modern analytics expense dashboard for TrackWise project.">
+
+    <!-- Modern Fonts: Inter, Roboto, Montserrat, Work Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600&family=Roboto:wght@400;500&family=Work+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="logo-icon">📊</span>
+                <h2 class="logo-text">TrackWise</h2>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" data-view="overview"><span class="icon">🏠</span> Overview</a>
+                <a href="#" class="nav-item" data-view="expenses"><span class="icon">💸</span> Expenses</a>
+                <a href="#" class="nav-item" data-view="analytics"><span class="icon">📈</span> Analytics</a>
+                <a href="#" class="nav-item" data-view="wallets"><span class="icon">�</span> Wallets</a>
+                <a href="#" class="nav-item" data-view="reports"><span class="icon">�📁</span> Reports</a>
+                <div class="nav-spacer" style="flex-grow: 1;"></div>
+                <a href="#" class="nav-item" data-view="settings"><span class="icon">⚙️</span> Settings</a>
+                <a href="index.html" class="nav-item" style="color: #ef4444;"><span class="icon">🚪</span> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="header-left">
+                    <h1 class="page-title">Expense Analytics</h1>
+                    <p class="subtitle">Welcome back, John! Here's your spending breakdown.</p>
+                </div>
+                <div class="header-right">
+                    <div class="date-filter">
+                        <span>Jan 1, 2025 - Dec 31, 2025</span>
+                        <span class="calendar-icon">📅</span>
+                    </div>
+                    <div class="search-bar">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search analytics...">
+                    </div>
+                    <div class="notifications">
+                        <span class="bell-icon">🔔</span>
+                        <span class="badge-dot"></span>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">JS</div>
+                        <span class="user-name">John Smith</span>
+                    </div>
+                </div>
+            </header>
+
+            <section class="dashboard-grid">
+                <!-- Balance & Summary -->
+                <div class="card balance-card full-row">
+                    <div class="balance-info">
+                        <h3>Total Balance</h3>
+                        <div class="balance-amount" id="totalBalance">$124,592.00</div>
+                        <div class="balance-trend positive">↑ 2.4% from last month</div>
+                    </div>
+                    <div class="balance-actions">
+                        <button class="btn btn-primary" id="addExpenseBtn">+ Add Expense</button>
+                        <button class="btn btn-outline">Export PDF</button>
+                    </div>
+                </div>
+
+                <!-- Summary Cards -->
+                <div class="card summary-card primary">
+                    <div class="card-header">
+                        <h3>Total Income</h3>
+                        <span class="trend positive">↑ 12.5%</span>
+                    </div>
+                    <div class="card-value" id="incomeVal">$45,230.00</div>
+                    <div class="card-footer body-text" style="font-size: 13px;">Vs. $40,200 last month</div>
+                </div>
+                <div class="card summary-card negative">
+                    <div class="card-header">
+                        <h3>Monthly Spending</h3>
+                        <span class="trend negative">↓ 3.2%</span>
+                    </div>
+                    <div class="card-value" id="spendingVal">$12,840.50</div>
+                    <div class="card-footer body-text" style="font-size: 13px;">Vs. $13,260 last month</div>
+                </div>
+                <div class="card summary-card accent">
+                    <div class="card-header">
+                        <h3>Net Savings</h3>
+                        <span class="trend positive">↑ 8.1%</span>
+                    </div>
+                    <div class="card-value" id="savingsVal">$32,389.50</div>
+                    <div class="card-footer body-text" style="font-size: 13px;">Vs. $29,950 last month</div>
+                </div>
+
+                <!-- Main Chart Area -->
+                <div class="card chart-card full-row">
+                    <div class="card-header-row"
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <div class="title-group">
+                            <h3 class="card-title">Spending Over Time</h3>
+                            <p class="card-subtitle">Analytics for Jan - Dec 2025</p>
+                        </div>
+                        <div class="button-group">
+                            <button class="btn btn-secondary chart-filter" data-range="weekly">Weekly</button>
+                            <button class="btn btn-primary chart-filter" data-range="monthly">Monthly</button>
+                        </div>
+                    </div>
+                    <div class="chart-box" id="mainChart">
+                        <!-- Chart content injected by JS -->
+                        <div class="chart-content">
+                            <p class="body-text">Initializing analytics engine...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Area -->
+                <div class="card table-card" style="grid-column: span 2;">
+                    <div class="card-header-row"
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 class="card-title">Recent Transactions</h3>
+                        <button class="btn btn-outline" style="padding: 6px 14px; font-size: 12px;">View All</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionBody">
+                                <!-- Table rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="card breakdown-card">
+                    <h3 class="card-title">Spending Breakdown</h3>
+                    <div class="chart-box-small" id="pieChart"
+                        style="height: 180px; display: flex; align-items: center; justify-content: center;">
+                        <!-- Pie chart placeholder -->
+                    </div>
+                    <div class="breakdown-list" id="categoryBreakdown">
+                        <!-- Progress bars injected by JS -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>New Transaction</h2>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <form id="expenseForm">
+                <div class="form-group-incard">
+                    <label>Category Name</label>
+                    <input type="text" id="expCat" placeholder="e.g. AWS Services" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group-incard">
+                        <label>Amount</label>
+                        <input type="number" id="expAmount" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group-incard">
+                        <label>Icon (Emoji)</label>
+                        <input type="text" id="expIcon" placeholder="💰" maxlength="2">
+                    </div>
+                </div>
+                <div class="form-group-incard">
+                    <label>Status</label>
+                    <select id="expStatus">
+                        <option value="Paid">Paid</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Received">Received</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">Save
+                    Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

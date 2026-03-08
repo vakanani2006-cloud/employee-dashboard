@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrackWise | Sign Up</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600&family=Roboto:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <span class="auth-logo">📊</span>
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Join thousands of data-driven teams.</p>
+            </div>
+
+            <form action="dashboard.html" class="auth-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-input" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-input" placeholder="Smith" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Create a strong password" required
+                        minlength="8">
+                </div>
+
+                <div class="form-group" style="display: flex; gap: 12px; align-items: flex-start; margin-bottom: 24px;">
+                    <input type="checkbox" id="terms" style="margin-top: 4px;" required>
+                    <label for="terms" style="font-size: 13px; color: var(--clr-text-muted); cursor: pointer;">
+                        I agree to the <a href="#" class="auth-link" style="font-size: 13px;">Terms of Service</a> and
+                        <a href="#" class="auth-link" style="font-size: 13px;">Privacy Policy</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-btn">Get Started</button>
+            </form>
+
+
+            <div class="auth-footer">
+                Already have an account? <a href="index.html" class="auth-link">Sign in</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
